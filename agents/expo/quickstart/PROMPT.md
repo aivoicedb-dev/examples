@@ -5,6 +5,7 @@ Before writing any code, invoke the `/agents` skill to learn the correct ElevenL
 Secure Expo Router API route that creates or loads a voice agent. Never expose `ELEVENLABS_API_KEY` to the client.
 
 - `POST` creates a new voice agent with sensible defaults (name, system prompt, first message, TTS voice). Use the CLI `voice-only` template as reference for the agent shape.
+- In `POST` only, read the optional `ELEVENLABS_VOICE_ID` on the server. Trim it and use it for `tts.voiceId`, falling back to George (`JBFqnCBsd6RMkjVDRZzb`) if unset or blank. Keep the ID out of the client and leave loaded agents unchanged.
 - `GET` loads an existing agent by `agentId` query param.
 - Configure as voice-first: real TTS voice and model, text-only disabled, widget text input disabled.
 - For English agents (`language: "en"`), use `tts.modelId: "eleven_flash_v2"`. Do not use `eleven_flash_v2_5` for English-only agents, or agent creation may fail validation.

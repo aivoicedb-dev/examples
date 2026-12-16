@@ -9,6 +9,7 @@ Before writing any code, invoke the `/agents` skill to learn the correct ElevenL
 Secure route that creates or loads a voice agent with guardrails. Never expose `ELEVENLABS_API_KEY` to the client.
 
 - `POST` creates a new voice agent with sensible defaults (name, first message, TTS voice). Use the CLI `voice-only` template as reference for the agent shape.
+- In `POST` only, read the optional `ELEVENLABS_VOICE_ID` on the server. Trim it and use it for `tts.voiceId`, falling back to George (`JBFqnCBsd6RMkjVDRZzb`) if unset or blank. Keep the ID out of the client and leave loaded agents unchanged.
 - `GET` loads an existing agent by `agentId`.
 - Use a banking assistant system prompt with a `# Guardrails` section containing behavioral rules.
 - Enable guardrails: a custom guardrail (e.g., no investment recommendations) that terminates the conversation when triggered, plus prompt-injection protection.

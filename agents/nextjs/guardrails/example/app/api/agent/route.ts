@@ -86,7 +86,8 @@ export async function POST() {
           },
         },
         tts: {
-          voiceId: "JBFqnCBsd6RMkjVDRZzb",
+          voiceId:
+            process.env.ELEVENLABS_VOICE_ID?.trim() || "JBFqnCBsd6RMkjVDRZzb",
           modelId: "eleven_flash_v2",
         },
         conversation: {
